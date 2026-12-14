@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'about')}"
+      xmlns:th="http://www.thymeleaf.org">
+<head><title>About · Pet Shop</title></head>
+<body>
+<main>
+    <section>
+        <div class="container split">
+            <img th:src="@{/img/about.jpg}" alt="About us">
+            <div>
+                <span class="section-tag">About us</span>
+                <h2>We keep your pets happy all time</h2>
+                <p>Diam amet eos at no eos sit lorem, amet rebum ipsum clita stet, diam sea est diam eos, rebum sit vero stet justo est, dolor ipsum justo eos diam.</p>
+                <p>Diam amet eos at no eos sit lorem, amet rebum ipsum clita stet, diam sea est diam eos, rebum sit vero stet justo est, dolor ipsum justo eos diam.</p>
+                <div class="hero-stats" style="margin-top:34px;">
+                    <div class="hero-stat"><h3>25+</h3><span>Years of experience</span></div>
+                    <div class="hero-stat"><h3>1.2K</h3><span>Happy clients</span></div>
+                    <div class="hero-stat"><h3>80+</h3><span>Quality products</span></div>
+                </div>
+                <div style="margin-top:34px;">
+                    <a th:href="@{/service}" class="btn btn-primary">Our Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding-top:0;">
+        <div class="container">
+            <span class="section-tag">Why choose us</span>
+            <h2 class="section-title">Best pet care services</h2>
+            <div class="grid grid-services">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                    </div>
+                    <div>
+                        <h4>Best In Industry</h4>
+                        <p>Diam amet eos at no eos sit lorem, amet rebum ipsum clita stet, diam sea est diam eos.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <div>
+                        <h4>Emergency Services</h4>
+                        <p>Diam amet eos at no eos sit lorem, amet rebum ipsum clita stet, diam sea est diam eos.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    </div>
+                    <div>
+                        <h4>24/7 Support</h4>
+                        <p>Diam amet eos at no eos sit lorem, amet rebum ipsum clita stet, diam sea est diam eos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

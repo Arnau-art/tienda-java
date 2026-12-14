@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'home')}"
+      xmlns:th="http://www.thymeleaf.org">
+<head><title>Home · Pet Shop</title></head>
+<body>
+<main>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg"><img th:src="@{/img/hero.jpg}" alt="Pet Shop"></div>
+        <div class="hero-orb one"></div>
+        <div class="hero-orb two"></div>
+        <div class="container">
+            <div class="hero-content">
+                <span class="section-tag">Pet Shop</span>
+                <h1>Everything your <span class="text-gradient">best friend</span> needs</h1>
+                <p>Diam amet eos at no eos sit lorem, amet rebum ipsum clita stet, diam sea est diam eos, rebum sit vero stet justo est, dolor ipsum justo eos diam.</p>
+                <div style="display:flex; gap:14px; flex-wrap:wrap;">
+                    <a th:href="@{/product}" class="btn btn-primary">Shop Now</a>
+                    <a th:href="@{/service}" class="btn btn-ghost">Our Services</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat"><h3>25+</h3><span>Years of experience</span></div>
+                    <div class="hero-stat"><h3>1.2K</h3><span>Happy clients</span></div>
+                    <div class="hero-stat"><h3>80+</h3><span>Quality products</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section>
+        <div class="container">
+            <span class="section-tag">Products</span>
+            <h2 class="section-title">Products for your best friends</h2>
+            <p class="section-sub">Duo dolore et dolor sit tempor ea invidunt, est at vero amet clita stet dolor sea sed, rebum justo.</p>
+
+            <div class="grid grid-products">
+                <article class="product-card" th:each="product : ${products}">
+                    <div class="product-media">
+                        <span class="product-badge">Premium</span>
+                        <img th:src="${@tiendaUtil.imageUrl(product.photo)}" th:alt="${product.name}">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name" th:text="${product.name}">Product</h3>
+                        <span class="product-price" th:text="${#numbers.formatDecimal(product.price, 1, 2) + ' €'}">0 €</span>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-ghost btn-sm open-info-product" th:attr="data-id=${product.id}">Details</a>
+                            <a href="#" class="btn btn-primary btn-sm add-to-cart" th:attr="data-id=${product.id}">Add to cart</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offer -->
+    <section style="padding-top:0;">
+        <div class="container">
+            <div class="offer-banner">
+                <div class="offer-bg"><img th:src="@{/img/offer.jpg}" alt="Special offer"></div>
+                <div>
+                    <span class="section-tag" style="color:#baffff;">Special offer</span>
+                    <h2>Save 50% on all items your first order</h2>
+                    <p>Eirmod sed tempor lorem ut dolores sit kasd ipsum. Dolor ea et dolore et at sea ea at dolor justo ipsum duo rebum sea.</p>
+                </div>
+                <a th:href="@{/product}" class="btn btn-primary">Shop Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section style="padding-top:0;">
+        <div class="container">
+            <span class="section-tag">Our team</span>
+            <h2 class="section-title">Qualified pet care professionals</h2>
+            <p class="section-sub">Duo dolore et dolor sit tempor ea invidunt, est at vero amet clita stet dolor sea sed.</p>
+            <div style="text-align:center;">
+                <a th:href="@{/team}" class="btn btn-ghost">Meet the team</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section style="padding-top:0;">
+        <div class="container">
+            <div class="testimonial-card">
+                <img th:src="@{/img/testimonial-1.jpg}" alt="Client">
+                <span class="section-tag" style="justify-content:center;">Testimonial</span>
+                <blockquote>"Dolore dolor sit justo amet stet lorem dolor eos labore, diam justo kasd diam dolor eos dolor amet sit diam dolor eos diam kasd diam."</blockquote>
+                <h5>Client name</h5>
+                <span>Profession</span>
+            </div>
+        </div>
+    </section>
+
+</main>
+</body>
+</html>

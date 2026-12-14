@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'blog')}"
+      xmlns:th="http://www.thymeleaf.org">
+<head><title>Blog detail · Pet Shop</title></head>
+<body>
+<main>
+    <section>
+        <div class="container" style="max-width:860px;">
+            <span class="section-tag">Blog detail</span>
+            <h2 class="section-title">Diam amet eos at no eos sit lorem</h2>
+            <p class="section-sub">January 01, 2026 · Admin</p>
+
+            <img th:src="@{/img/blog-1.jpg}" alt="Blog" style="border-radius:var(--radius); margin-bottom:34px;">
+
+            <p style="color:var(--text-muted); margin-bottom:18px;">Diam amet eos at no eos sit lorem, amet rebum ipsum clita stet, diam sea est diam eos, rebum sit vero stet justo est, dolor ipsum justo eos diam. Dolor amet sit justo amet stet lorem dolor eos labore, diam justo kasd diam dolor eos dolor amet sit diam dolor eos diam kasd diam.</p>
+            <p style="color:var(--text-muted); margin-bottom:18px;">Diam amet eos at no eos sit lorem, amet rebum ipsum clita stet, diam sea est diam eos, rebum sit vero stet justo est, dolor ipsum justo eos diam. Dolor amet sit justo amet stet lorem dolor eos labore, diam justo kasd diam dolor eos dolor amet sit diam dolor eos diam kasd diam.</p>
+            <p style="color:var(--text-muted); margin-bottom:34px;">Diam amet eos at no eos sit lorem, amet rebum ipsum clita stet, diam sea est diam eos, rebum sit vero stet justo est, dolor ipsum justo eos diam. Dolor amet sit justo amet stet lorem dolor eos labore, diam justo kasd diam dolor eos dolor amet sit diam dolor eos diam kasd diam.</p>
+
+            <a th:href="@{/blog}" class="btn btn-ghost">← Back to blog</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

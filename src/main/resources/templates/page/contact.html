@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'contact')}"
+      xmlns:th="http://www.thymeleaf.org">
+<head><title>Contact · Pet Shop</title></head>
+<body>
+<main>
+    <section>
+        <div class="container">
+            <span class="section-tag">Contact</span>
+            <h2 class="section-title">Get in touch with us</h2>
+            <p class="section-sub">Duo dolore et dolor sit tempor ea invidunt, est at vero amet clita stet dolor sea sed, rebum justo.</p>
+
+            <div class="grid grid-contact">
+                <div class="contact-card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <h4>Our office</h4>
+                    <p>123 Street, New York, USA</p>
+                </div>
+                <div class="contact-card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
+                    <h4>Email us</h4>
+                    <p>info@example.com</p>
+                </div>
+                <div class="contact-card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 3.4a2 2 0 0 1-.5 1.9L8.1 9.9a16 16 0 0 0 6 6l1-1.2a2 2 0 0 1 1.9-.5l3.4.7a2 2 0 0 1 1.6 2z"/></svg>
+                    <h4>Call us</h4>
+                    <p>+012 345 6789</p>
+                </div>
+            </div>
+
+            <div style="max-width:720px;">
+                <form class="form-card" action="mailto:info@example.com" method="post" enctype="text/plain">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" class="form-control" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

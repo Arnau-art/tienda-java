@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'product')}"
+      xmlns:th="http://www.thymeleaf.org">
+<head><title>Products · Pet Shop</title></head>
+<body>
+<main>
+    <section>
+        <div class="container">
+            <span class="section-tag">Our products</span>
+            <h2 class="section-title">Products for your best friends</h2>
+            <p class="section-sub">Duo dolore et dolor sit tempor ea invidunt, est at vero amet clita stet dolor sea sed, rebum justo.</p>
+
+            <div class="grid grid-products">
+                <article class="product-card" th:each="product : ${products}">
+                    <div class="product-media">
+                        <span class="product-badge">Premium</span>
+                        <img th:src="${@tiendaUtil.imageUrl(product.photo)}" th:alt="${product.name}">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name" th:text="${product.name}">Product</h3>
+                        <span class="product-price" th:text="${#numbers.formatDecimal(product.price, 1, 2) + ' €'}">0 €</span>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-ghost btn-sm open-info-product" th:attr="data-id=${product.id}">Details</a>
+                            <a href="#" class="btn btn-primary btn-sm add-to-cart" th:attr="data-id=${product.id}">Add to cart</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="cart-empty" th:if="${#lists.isEmpty(products)}" style="margin-top:30px;">
+                <p>No hay productos disponibles en este momento.</p>
+                <a th:href="@{/}" class="btn btn-primary">Volver al inicio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offer -->
+    <section style="padding-top:0;">
+        <div class="container">
+            <div class="offer-banner">
+                <div class="offer-bg"><img th:src="@{/img/offer.jpg}" alt="Special offer"></div>
+                <div>
+                    <span class="section-tag" style="color:#baffff;">Special offer</span>
+                    <h2>Save 50% on all items your first order</h2>
+                    <p>Eirmod sed tempor lorem ut dolores sit kasd ipsum. Dolor ea et dolore et at sea ea at dolor justo ipsum duo rebum sea.</p>
+                </div>
+                <a th:href="@{/cart}" class="btn btn-primary">View cart</a>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

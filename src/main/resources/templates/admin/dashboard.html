@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'admin')}"
+      xmlns:th="http://www.thymeleaf.org">
+<head><title>Admin · Dashboard</title></head>
+<body>
+<main>
+    <section>
+        <div class="container admin-layout">
+            <aside th:replace="~{fragments/admin :: menu ('dashboard')}"></aside>
+
+            <div>
+                <span class="section-tag">Dashboard</span>
+                <h2 class="section-title">Panel de administración</h2>
+                <p class="section-sub">Resumen general de la tienda.</p>
+
+                <div class="stat-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                        </div>
+                        <div><h3 th:text="${productCount}">0</h3><span>Productos</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                        </div>
+                        <div><h3 th:text="${teamCount}">0</h3><span>Miembros del equipo</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </div>
+                        <div><h3 th:text="${userCount}">0</h3><span>Usuarios registrados</span></div>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <div class="table-head"><h2>Últimos productos</h2></div>
+                    <table class="data">
+                        <thead>
+                        <tr><th>Foto</th><th>Nombre</th><th>Precio</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="product : ${recentProducts}">
+                            <td><img class="thumb" th:src="${@tiendaUtil.imageUrl(product.photo)}" th:alt="${product.name}"></td>
+                            <td th:text="${product.name}">Product</td>
+                            <td th:text="${#numbers.formatDecimal(product.price, 1, 2) + ' €'}">0 €</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

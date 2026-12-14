@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'admin')}"
+      xmlns:th="http://www.thymeleaf.org">
+<head><title>Admin · Team</title></head>
+<body>
+<main>
+    <section>
+        <div class="container admin-layout">
+            <aside th:replace="~{fragments/admin :: menu ('team')}"></aside>
+
+            <div>
+                <span class="section-tag">Team</span>
+                <h2 class="section-title">Gestión del equipo</h2>
+                <p class="section-sub">Crea, edita y elimina los miembros del equipo.</p>
+
+                <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+                <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+                <div class="table-wrap">
+                    <div class="table-head">
+                        <h2>Equipo</h2>
+                        <a th:href="@{/admin/team/new}" class="btn btn-primary btn-sm">+ Nuevo miembro</a>
+                    </div>
+                    <table class="data">
+                        <thead>
+                        <tr><th>ID</th><th>Foto</th><th>Nombre</th><th>Cargo</th><th style="text-align:right;">Acciones</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="member : ${members}">
+                            <td th:text="${member.id}">1</td>
+                            <td><img class="thumb" th:src="${@tiendaUtil.imageUrl(member.photo)}" th:alt="${member.name}"></td>
+                            <td th:text="${member.name}">Name</td>
+                            <td th:text="${member.designation}">Designation</td>
+                            <td>
+                                <div class="row-actions" style="justify-content:flex-end;">
+                                    <a th:href="@{/admin/team/{id}/edit(id=${member.id})}" class="btn btn-ghost btn-sm">Edit</a>
+                                    <form th:action="@{/admin/team/{id}/delete(id=${member.id})}" method="post"
+                                          onsubmit="return confirm('¿Eliminar este miembro?');">
+                                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(members)}">
+                            <td colspan="5" style="text-align:center; color:var(--text-muted);">No hay miembros. Crea el primero con «Nuevo miembro».</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

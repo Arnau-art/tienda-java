@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'admin')}"
+      xmlns:th="http://www.thymeleaf.org">
+<head><title>Admin · Product form</title></head>
+<body>
+<main>
+    <section>
+        <div class="container admin-layout">
+            <aside th:replace="~{fragments/admin :: menu ('products')}"></aside>
+
+            <div>
+                <span class="section-tag">Catalog</span>
+                <h2 class="section-title" th:text="${form.id == null} ? 'Nuevo producto' : 'Editar producto'">Producto</h2>
+                <p class="section-sub">Completa los datos del producto.</p>
+
+                <form class="form-card admin-form" th:action="${action}" method="post" enctype="multipart/form-data" th:object="${form}">
+                    <input type="hidden" th:field="*{id}">
+
+                    <div class="form-group">
+                        <label for="name">Nombre</label>
+                        <input type="text" th:field="*{name}" id="name" class="form-control" required>
+                        <div class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Precio (€)</label>
+                        <input type="number" th:field="*{price}" id="price" class="form-control" step="0.01" min="0" required>
+                        <div class="field-error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+                    </div>
+
+                    <div class="form-group" th:if="${form.photo != null and !#strings.isEmpty(form.photo)}">
+                        <label>Foto actual</label>
+                        <img class="current-photo" th:src="${@tiendaUtil.imageUrl(form.photo)}" alt="Foto actual">
+                        <input type="hidden" th:field="*{photo}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="photoFile">Subir nueva foto</label>
+                        <input type="file" name="photoFile" id="photoFile" class="form-control" accept="image/*">
+                        <small style="color:var(--text-muted);">JPG, PNG, GIF o WebP · máx. 5 MB</small>
+                    </div>
+
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                        <a th:href="@{/admin/products}" class="btn btn-ghost">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

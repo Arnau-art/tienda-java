@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'testimonial')}"
+      xmlns:th="http://www.thymeleaf.org">
+<head><title>Testimonials · Pet Shop</title></head>
+<body>
+<main>
+    <section>
+        <div class="container">
+            <span class="section-tag">Testimonials</span>
+            <h2 class="section-title">What our clients say</h2>
+            <p class="section-sub">Duo dolore et dolor sit tempor ea invidunt, est at vero amet clita stet dolor sea sed, rebum justo.</p>
+
+            <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));">
+                <div class="testimonial-card">
+                    <img th:src="@{/img/testimonial-1.jpg}" alt="Client">
+                    <blockquote>"Dolore dolor sit justo amet stet lorem dolor eos labore, diam justo kasd diam dolor eos dolor amet sit diam dolor eos diam kasd diam."</blockquote>
+                    <h5>Client name</h5>
+                    <span>Profession</span>
+                </div>
+                <div class="testimonial-card">
+                    <img th:src="@{/img/testimonial-2.jpg}" alt="Client">
+                    <blockquote>"Dolore dolor sit justo amet stet lorem dolor eos labore, diam justo kasd diam dolor eos dolor amet sit diam dolor eos diam kasd diam."</blockquote>
+                    <h5>Client name</h5>
+                    <span>Profession</span>
+                </div>
+                <div class="testimonial-card">
+                    <img th:src="@{/img/user.jpg}" alt="Client">
+                    <blockquote>"Dolore dolor sit justo amet stet lorem dolor eos labore, diam justo kasd diam dolor eos dolor amet sit diam dolor eos diam kasd diam."</blockquote>
+                    <h5>Client name</h5>
+                    <span>Profession</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

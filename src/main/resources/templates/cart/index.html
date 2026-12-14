@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'product')}"
+      xmlns:th="http://www.thymeleaf.org">
+<head><title>Cart · Pet Shop</title></head>
+<body>
+<main>
+    <section>
+        <div class="container">
+            <span class="section-tag">Your cart</span>
+            <h2 class="section-title">Shopping cart</h2>
+            <p class="section-sub" style="margin-bottom:40px;">Revisa los productos que has añadido antes de finalizar la compra.</p>
+
+            <div class="cart-layout" th:if="${!#lists.isEmpty(items)}">
+                <div>
+                    <article class="cart-item" th:each="item : ${items}" th:id="'item-' + ${item.id}">
+                        <img th:src="${@tiendaUtil.imageUrl(item.photo)}" th:alt="${item.name}">
+                        <div class="cart-item-body">
+                            <h4 th:text="${item.name}">Product</h4>
+                            <span class="line-total"
+                                  th:text="${item.quantity + ' x ' + #numbers.formatDecimal(item.price, 1, 2) + ' = ' + #numbers.formatDecimal(item.price * item.quantity, 1, 2) + ' €'}">
+                                0 €
+                            </span>
+                            <div class="qty-row">
+                                <input type="number" min="1" class="qty-input" th:attr="data-id=${item.id}" th:value="${item.quantity}">
+                                <button type="button" class="btn btn-ghost btn-sm qty-update" th:attr="data-id=${item.id}">Update</button>
+                            </div>
+                            <div style="margin-top:8px;">
+                                <a href="#" class="btn btn-danger btn-sm remove-item" th:attr="data-id=${item.id}">Remove from cart</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <aside class="cart-summary">
+                    <h3>Cart</h3>
+                    <div class="total-row">
+                        <span>Total</span>
+                        <strong id="totalCart" th:text="${#numbers.formatDecimal(totalCart, 1, 2) + ' €'}">0 €</strong>
+                    </div>
+                    <a href="#" data-checkout class="btn btn-primary btn-block">Checkout</a>
+                    <a th:href="@{/product}" class="btn btn-ghost btn-block" style="margin-top:12px;">Seguir comprando</a>
+                </aside>
+            </div>
+
+            <div class="cart-empty" th:if="${#lists.isEmpty(items)}">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+                <p>Tu carrito está vacío.</p>
+                <a th:href="@{/product}" class="btn btn-primary">Ver productos</a>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'admin')}"
+      xmlns:th="http://www.thymeleaf.org">
+<head><title>Admin · Products</title></head>
+<body>
+<main>
+    <section>
+        <div class="container admin-layout">
+            <aside th:replace="~{fragments/admin :: menu ('products')}"></aside>
+
+            <div>
+                <span class="section-tag">Catalog</span>
+                <h2 class="section-title">Gestión de productos</h2>
+                <p class="section-sub">Crea, edita y elimina los productos de la tienda.</p>
+
+                <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+                <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+                <div class="table-wrap">
+                    <div class="table-head">
+                        <h2>Productos</h2>
+                        <a th:href="@{/admin/products/new}" class="btn btn-primary btn-sm">+ Nuevo producto</a>
+                    </div>
+                    <table class="data">
+                        <thead>
+                        <tr><th>ID</th><th>Foto</th><th>Nombre</th><th>Precio</th><th style="text-align:right;">Acciones</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="product : ${products}">
+                            <td th:text="${product.id}">1</td>
+                            <td><img class="thumb" th:src="${@tiendaUtil.imageUrl(product.photo)}" th:alt="${product.name}"></td>
+                            <td th:text="${product.name}">Product</td>
+                            <td th:text="${#numbers.formatDecimal(product.price, 1, 2) + ' €'}">0 €</td>
+                            <td>
+                                <div class="row-actions" style="justify-content:flex-end;">
+                                    <a th:href="@{/admin/products/{id}/edit(id=${product.id})}" class="btn btn-ghost btn-sm">Edit</a>
+                                    <form th:action="@{/admin/products/{id}/delete(id=${product.id})}" method="post"
+                                          onsubmit="return confirm('¿Eliminar este producto?');">
+                                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(products)}">
+                            <td colspan="5" style="text-align:center; color:var(--text-muted);">No hay productos. Crea el primero con «Nuevo producto».</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

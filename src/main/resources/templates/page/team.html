@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'team')}"
+      xmlns:th="http://www.thymeleaf.org">
+<head><title>Team · Pet Shop</title></head>
+<body>
+<main>
+    <section>
+        <div class="container">
+            <span class="section-tag">Our team</span>
+            <h2 class="section-title">Qualified pet care professionals</h2>
+            <p class="section-sub">Duo dolore et dolor sit tempor ea invidunt, est at vero amet clita stet dolor sea sed, rebum justo.</p>
+
+            <div class="grid grid-team">
+                <article class="team-card" th:each="member : ${team}">
+                    <img th:src="${@tiendaUtil.imageUrl(member.photo)}" th:alt="${member.name}">
+                    <div class="team-body">
+                        <h4 th:text="${member.name}">Name</h4>
+                        <span th:text="${member.designation}">Designation</span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="cart-empty" th:if="${#lists.isEmpty(team)}" style="margin-top:30px;">
+                <p>No hay miembros en el equipo todavía.</p>
+                <a th:href="@{/}" class="btn btn-primary">Volver al inicio</a>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

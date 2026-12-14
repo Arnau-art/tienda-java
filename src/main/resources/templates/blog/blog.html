@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html th:replace="~{fragments/layout :: layout(~{::title}, ~{::main}, 'blog')}"
+      xmlns:th="http://www.thymeleaf.org">
+<head><title>Blog · Pet Shop</title></head>
+<body>
+<main>
+    <section>
+        <div class="container">
+            <span class="section-tag">Our blog</span>
+            <h2 class="section-title">Latest news &amp; articles</h2>
+            <p class="section-sub">Duo dolore et dolor sit tempor ea invidunt, est at vero amet clita stet dolor sea sed, rebum justo.</p>
+
+            <div class="grid grid-blog">
+                <article class="blog-card">
+                    <img th:src="@{/img/blog-1.jpg}" alt="Blog">
+                    <div class="blog-body">
+                        <span class="blog-date">January 01, 2026</span>
+                        <h4>Diam amet eos at no eos sit lorem</h4>
+                        <p>Diam amet eos at no eos sit lorem, amet rebum ipsum clita stet, diam sea est diam eos, rebum sit vero stet justo est.</p>
+                        <a th:href="@{/blog/detail}" class="read-more">Read more →</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <img th:src="@{/img/blog-2.jpg}" alt="Blog">
+                    <div class="blog-body">
+                        <span class="blog-date">January 01, 2026</span>
+                        <h4>Diam amet eos at no eos sit lorem</h4>
+                        <p>Diam amet eos at no eos sit lorem, amet rebum ipsum clita stet, diam sea est diam eos, rebum sit vero stet justo est.</p>
+                        <a th:href="@{/blog/detail}" class="read-more">Read more →</a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <img th:src="@{/img/blog-1.jpg}" alt="Blog">
+                    <div class="blog-body">
+                        <span class="blog-date">January 01, 2026</span>
+                        <h4>Diam amet eos at no eos sit lorem</h4>
+                        <p>Diam amet eos at no eos sit lorem, amet rebum ipsum clita stet, diam sea est diam eos, rebum sit vero stet justo est.</p>
+                        <a th:href="@{/blog/detail}" class="read-more">Read more →</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>
